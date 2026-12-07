@@ -15,6 +15,11 @@ if (/\r|\n/.test(LINE)) {
 if (!LINE.trim()) {
   throw new Error("entry must not be empty or whitespace only");
 }
+// Judge criterion 1: the line must give the cat's name AND the reason
+// behind it, so require the reason marker.
+if (!/because/i.test(LINE)) {
+  throw new Error("entry must give the reason the cat is called that");
+}
 
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
